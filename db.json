@@ -1,0 +1,78 @@
+{
+  "providers": [
+    {
+      "id": "1",
+      "name": "Royal Wedding Events",
+      "category": "Wedding Decoration",
+      "location": "Kannur, Kerala",
+      "price": 25000,
+      "rating": 4.9,
+      "email": "RoyalEvents@gmail.com",
+      "image": "https://images.unsplash.com/photo-1519741497674-611481863552?w=600",
+      "description": "Complete wedding planning and decoration services."
+    },
+    {
+      "name": "Grand Feast Catering",
+      "category": "Food & Catering",
+      "location": "Kozhikode, Kerala",
+      "price": 300000,
+      "rating": 4.8,
+      "image": "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=600",
+      "description": "Professional catering for weddings and special events.",
+      "id": "2"
+    },
+    {
+      "name": "Dream Frame Studio",
+      "category": "Photography",
+      "location": "Kochi, Kerala",
+      "price": 40000,
+      "rating": 4.9,
+      "image": "https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=600",
+      "description": "Wedding photography and videography.",
+      "id": "3"
+    },
+    {
+      "name": "BeMyEventManagment",
+      "category": "wedding",
+      "location": "kannur,kerala",
+      "price": 40000,
+      "rating": 5,
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQATGmDMEeMcBi_uL2xxwXqXp1NQfBn8_aiEiTcp6z_cQ&s=10",
+      "description": "wedding",
+      "id": "gADXY8wayWk"
+    },
+    {
+      "name": "BeMyEventManagment",
+      "category": "wedding",
+      "location": "kannur,kerala",
+      "price": 40000,
+      "rating": 5,
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQATGmDMEeMcBi_uL2xxwXqXp1NQfBn8_aiEiTcp6z_cQ&s=10",
+      "description": "wedding",
+      "id": "p04VYeKeyU0"
+    },
+    {
+      "name": "Grand Feast Catering",
+      "category": "Food & Catering",
+      "location": "Kozhikode, Kerala",
+      "price": 300000,
+      "rating": 4.8,
+      "image": "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=600",
+      "description": "Professional catering for weddings and special events.",
+      "id": "wV9Tm95tI2o"
+    }
+  ],
+  "services": [],
+  "bookings": [
+    {
+      "providerId": "1",
+      "customerName": "akshay",
+      "phone": "7907469813",
+      "eventDate": "2026-12-10",
+      "message": "",
+      "status": "Pending",
+      "id": "235L8wnZmTk"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

@@ -1,0 +1,323 @@
+
+/* BRAND */
+
+.brand-name {
+  color: #4b126f;
+  font-weight: 700;
+}
+
+.brand-icon {
+  color: #b34ac5;
+  font-size: 30px;
+}
+
+.business-btn {
+  background: #4b126f;
+  color: white;
+  border-radius: 25px;
+  padding: 10px 22px;
+}
+
+.business-btn:hover {
+  background: #7623a5;
+  color: white;
+}
+
+/* HERO */
+
+.hero-section {
+  min-height: 580px;
+  background: url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1800')
+    center/cover no-repeat;
+}
+
+.hero-overlay {
+  min-height: 580px;
+  background: linear-gradient(
+    rgba(25, 10, 35, 0.7),
+    rgba(25, 10, 35, 0.7)
+  );
+  display: flex;
+  align-items: center;
+  color: white;
+}
+
+.hero-tag {
+  letter-spacing: 3px;
+  font-size: 13px;
+  color: #e8b9f4;
+}
+
+.hero-section h1 {
+  font-size: 55px;
+  font-weight: 800;
+  margin-top: 20px;
+}
+
+.hero-section h1 span {
+  color: #e4b8f5;
+}
+
+.hero-section p {
+  margin: 20px 0 35px;
+}
+
+.hero-search {
+  background: white;
+  padding: 12px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 850px;
+  margin: auto;
+}
+
+.search-field {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  color: #6b287f;
+}
+
+.search-field input,
+.search-field select {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #333;
+}
+
+.hero-search-btn {
+  background: #64168b;
+  color: white;
+  padding: 14px 25px;
+  border-radius: 8px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.hero-search-btn:hover {
+  background: #8126a8;
+  color: white;
+}
+
+.hero-bottom-text {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 30px;
+}
+
+/* SECTION HEADINGS */
+
+.section-heading span,
+.why-section > .container > span {
+  color: #9a48b4;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.section-heading h2,
+.why-section h2 {
+  font-weight: 700;
+  color: #302039;
+  margin-top: 10px;
+}
+
+.section-heading p {
+  color: #777;
+}
+
+/* CATEGORIES */
+
+.categories-section {
+  background: #faf8fc;
+}
+
+.category-card {
+  background: white;
+  padding: 30px 12px;
+  border-radius: 12px;
+  text-align: center;
+  display: block;
+  text-decoration: none;
+  color: #302039;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+  transition: 0.3s;
+  height: 100%;
+}
+
+.category-card:hover {
+  transform: translateY(-7px);
+  color: #7623a5;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.category-icon {
+  color: #8d35aa;
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.category-card h6 {
+  font-weight: 600;
+  margin-bottom: 0;
+}
+
+/* FEATURED TEAMS */
+
+.team-card {
+  background: white;
+  border-radius: 13px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+  height: 100%;
+  transition: 0.3s;
+}
+
+.team-card:hover {
+  transform: translateY(-5px);
+}
+
+.team-image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.team-content {
+  padding: 20px;
+}
+
+.team-category {
+  color: #8126a8;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.team-rating {
+  color: #e4a900;
+  font-size: 13px;
+}
+
+.team-content h5 {
+  margin-top: 15px;
+  font-weight: 700;
+}
+
+.team-location {
+  color: #777;
+  font-size: 14px;
+}
+
+.team-price {
+  color: #5b197d;
+  font-weight: 700;
+  margin-top: 5px;
+}
+
+.team-details-btn {
+  background: #4b126f;
+  color: white;
+  padding: 9px 15px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.team-details-btn:hover {
+  background: #7623a5;
+  color: white;
+}
+
+.view-all-btn {
+  color: #7623a5;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* WHY CHOOSE US */
+
+.why-section {
+  background: #faf8fc;
+}
+
+.why-section h4 {
+  color: #a24abe;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.why-section h5 {
+  font-weight: 700;
+  margin: 15px 0;
+}
+
+.why-section p {
+  color: #777;
+}
+
+/* FOOTER */
+
+.footer-section {
+  background: #261432;
+  color: white;
+}
+
+.footer-section h3 {
+  color: #e4b8f5;
+  font-weight: 700;
+}
+
+.footer-section h5 {
+  margin-bottom: 20px;
+}
+
+.footer-section a {
+  color: #ddd;
+  text-decoration: none;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.footer-section a:hover {
+  color: #e4b8f5;
+}
+
+.footer-section p {
+  color: #ccc;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+  .hero-section,
+  .hero-overlay {
+    min-height: 650px;
+  }
+
+  .hero-section h1 {
+    font-size: 36px;
+  }
+
+  .hero-search {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-field {
+    border-bottom: 1px solid #ddd;
+  }
+
+  .hero-bottom-text {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+}
