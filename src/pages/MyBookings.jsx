@@ -9,7 +9,7 @@ function MyBookings() {
   const getBookings = async () => {
     try {
       const response = await axios.get(
-        'http://localhost:3001/bookings'
+        'https://eventconnect-hkaz.onrender.com/bookings'
       )
 
       setBookings(response.data)

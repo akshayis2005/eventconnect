@@ -1,63 +1,58 @@
-
-import { useEffect, useState } from 'react'
+import { useEffect, useState } from "react";
 
 import {
   addProviderAPI,
   getAllProvidersAPI,
   updateProviderAPI,
-  deleteProviderAPI
-} from '../services/api'
+  deleteProviderAPI,
+} from "../services/api";
 function ManageTeams() {
-
   // Store all event teams
-  const [teams, setTeams] = useState([])
+  const [teams, setTeams] = useState([]);
 
   // Form states
-  const [name, setName] = useState('')
-  const [category, setCategory] = useState('')
-  const [location, setLocation] = useState('')
-  const [price, setPrice] = useState('')
-  const [rating, setRating] = useState('')
-  const [image, setImage] = useState('')
-  const [description, setDescription] = useState('')
+  const [name, setName] = useState("");
+  const [category, setCategory] = useState("");
+  const [location, setLocation] = useState("");
+  const [price, setPrice] = useState("");
+  const [rating, setRating] = useState("");
+  const [image, setImage] = useState("");
+  const [description, setDescription] = useState("");
 
   // Store editing team ID
-  const [editId, setEditId] = useState(null)
+  const [editId, setEditId] = useState(null);
 
   // GET all providers
   const getAllProviders = async () => {
     try {
-      const response = await getAllProvidersAPI()
-      setTeams(response.data)
+      const response = await getAllProvidersAPI();
+      setTeams(response.data);
     } catch (error) {
-      console.log(error)
+      console.log(error);
     }
-  }
+  };
 
   // Fetch providers when page loads
   useEffect(() => {
-    getAllProviders()
-  }, [])
+    getAllProviders();
+  }, []);
 
   // EDIT provider
   const handleEdit = (team) => {
+    setEditId(team.id);
 
-    setEditId(team.id)
-
-    setName(team.name)
-    setCategory(team.category)
-    setLocation(team.location)
-    setPrice(team.price)
-    setRating(team.rating)
-    setImage(team.image)
-    setDescription(team.description)
-
-  }
+    setName(team.name);
+    setCategory(team.category);
+    setLocation(team.location);
+    setPrice(team.price);
+    setRating(team.rating);
+    setImage(team.image);
+    setDescription(team.description);
+  };
 
   // ADD or UPDATE provider
   const handleSubmit = async (e) => {
-
-    e.preventDefault()
+    e.preventDefault();
 
     const providerData = {
       name,
@@ -66,77 +61,62 @@ function ManageTeams() {
       price: Number(price),
       rating: Number(rating),
       image,
-      description
-    }
+      description,
+    };
 
     try {
-
       if (editId !== null) {
-
         // UPDATE existing team
-        await updateProviderAPI(editId, providerData)
+        await updateProviderAPI(editId, providerData);
 
-        alert('Event team updated successfully!')
-
+        alert("Event team updated successfully!");
       } else {
-
         // ADD new team
-        await addProviderAPI(providerData)
+        await addProviderAPI(providerData);
 
-        alert('Event team added successfully!')
-
+        alert("Event team added successfully!");
       }
 
       // Refresh team list
-      await getAllProviders()
+      await getAllProviders();
 
       // Reset edit ID
-      setEditId(null)
+      setEditId(null);
 
       // Clear form
-      setName('')
-      setCategory('')
-      setLocation('')
-      setPrice('')
-      setRating('')
-      setImage('')
-      setDescription('')
-
+      setName("");
+      setCategory("");
+      setLocation("");
+      setPrice("");
+      setRating("");
+      setImage("");
+      setDescription("");
     } catch (error) {
-
-      console.log(error)
-      alert('Something went wrong!')
-
+      console.log(error);
+      alert("Something went wrong!");
     }
+  };
+  // DELETE provider
+  const handleDelete = async (id) => {
+    const confirmDelete = window.confirm(
+      "Are you sure you want to delete this event team?",
+    );
 
-  }
-// DELETE provider
-const handleDelete = async (id) => {
+    if (confirmDelete) {
+      try {
+        await deleteProviderAPI(id);
 
-  const confirmDelete = window.confirm(
-    'Are you sure you want to delete this event team?'
-  )
+        alert("Event team deleted successfully!");
 
-  if (confirmDelete) {
-    try {
-
-      await deleteProviderAPI(id)
-
-      alert('Event team deleted successfully!')
-
-      getAllProviders()
-
-    } catch (error) {
-      console.log(error)
-      alert('Something went wrong!')
+        getAllProviders();
+      } catch (error) {
+        console.log(error);
+        alert("Something went wrong!");
+      }
     }
-  }
-
-}
+  };
   return (
-
     <div className="container py-5">
-
       <h2>Manage Event Teams</h2>
 
       <p>Add new event professionals to EventConnect.</p>
@@ -144,7 +124,6 @@ const handleDelete = async (id) => {
       {/* ADD / UPDATE TEAM FORM */}
 
       <form onSubmit={handleSubmit} className="mt-4">
-
         <div className="mb-3">
           <label className="form-label">Team Name</label>
 
@@ -232,13 +211,8 @@ const handleDelete = async (id) => {
         </div>
 
         <button type="submit" className="btn btn-primary">
-
-          {editId !== null
-            ? 'Update Event Team'
-            : 'Add Event Team'}
-
+          {editId !== null ? "Update Event Team" : "Add Event Team"}
         </button>
-        
 
         {/* Cancel editing */}
         {editId !== null && (
@@ -246,20 +220,19 @@ const handleDelete = async (id) => {
             type="button"
             className="btn btn-secondary ms-2"
             onClick={() => {
-              setEditId(null)
-              setName('')
-              setCategory('')
-              setLocation('')
-              setPrice('')
-              setRating('')
-              setImage('')
-              setDescription('')
+              setEditId(null);
+              setName("");
+              setCategory("");
+              setLocation("");
+              setPrice("");
+              setRating("");
+              setImage("");
+              setDescription("");
             }}
           >
             Cancel
           </button>
         )}
-
       </form>
 
       <hr className="my-5" />
@@ -269,25 +242,20 @@ const handleDelete = async (id) => {
       <h3 className="mb-4">All Event Teams</h3>
 
       <div className="row g-4">
-
         {teams.map((team) => (
-
           <div className="col-md-6 col-lg-4" key={team.id}>
-
             <div className="card shadow-sm h-100">
-
               <img
                 src={team.image}
                 className="card-img-top"
                 alt={team.name}
                 style={{
-                  height: '200px',
-                  objectFit: 'cover'
+                  height: "200px",
+                  objectFit: "cover",
                 }}
               />
 
               <div className="card-body">
-
                 <h5>{team.name}</h5>
 
                 <p>{team.category}</p>
@@ -307,25 +275,18 @@ const handleDelete = async (id) => {
                   Edit
                 </button>
                 <button
-  className="btn btn-danger ms-2"
-  onClick={() => handleDelete(team.id)}
->
-  Delete
-</button>
-
+                  className="btn btn-danger ms-2"
+                  onClick={() => handleDelete(team.id)}
+                >
+                  Delete
+                </button>
               </div>
-
             </div>
-
           </div>
-
         ))}
-
       </div>
-
     </div>
-
-  )
+  );
 }
 
-export default ManageTeams
+export default ManageTeams;

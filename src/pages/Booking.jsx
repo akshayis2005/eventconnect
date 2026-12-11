@@ -1,20 +1,18 @@
-
-import { useState } from 'react'
-import { useParams, useNavigate } from 'react-router-dom'
-import axios from 'axios'
+import { useState } from "react";
+import { useParams, useNavigate } from "react-router-dom";
+import axios from "axios";
 
 function Booking() {
+  const { id } = useParams();
+  const navigate = useNavigate();
 
-  const { id } = useParams()
-  const navigate = useNavigate()
-
-  const [customerName, setCustomerName] = useState('')
-  const [phone, setPhone] = useState('')
-  const [eventDate, setEventDate] = useState('')
-  const [message, setMessage] = useState('')
+  const [customerName, setCustomerName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [eventDate, setEventDate] = useState("");
+  const [message, setMessage] = useState("");
 
   const handleBooking = async (e) => {
-    e.preventDefault()
+    e.preventDefault();
 
     const bookingData = {
       providerId: id,
@@ -22,32 +20,29 @@ function Booking() {
       phone,
       eventDate,
       message,
-      status: 'Pending'
-    }
+      status: "Pending",
+    };
 
     try {
       await axios.post(
-        'http://localhost:3001/bookings',
-        bookingData
-      )
+        "https://eventconnect-hkaz.onrender.com/bookings",
+        bookingData,
+      );
 
-      alert('Booking enquiry submitted successfully!')
+      alert("Booking enquiry submitted successfully!");
 
-      navigate('/bookings')
-
+      navigate("/bookings");
     } catch (error) {
-      console.log(error)
+      console.log(error);
     }
-  }
+  };
 
   return (
     <div className="container py-5">
-
       <h2 className="mb-2">Booking Enquiry</h2>
       <p>Enter your details to contact this event team.</p>
 
       <form onSubmit={handleBooking} className="mt-4">
-
         <div className="mb-3">
           <label className="form-label">Your Name</label>
           <input
@@ -94,11 +89,9 @@ function Booking() {
         <button type="submit" className="btn btn-primary">
           Submit Enquiry
         </button>
-
       </form>
-
     </div>
-  )
+  );
 }
 
-export default Booking
+export default Booking;
