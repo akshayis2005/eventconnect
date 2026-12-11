@@ -321,3 +321,23 @@
   }
 
 }
+
+
+/* team managment */
+.team-head{
+    color: #4b126f;
+  font-weight: 900;
+}
+.form{
+   width: 600px;
+}
+
+.form-label{
+  font-weight: 700;
+  color:rgba(125, 5, 5, 0.913);
+  font-family:'Times New Roman', Times, serif;
+}
+
+
+
+/* booking */

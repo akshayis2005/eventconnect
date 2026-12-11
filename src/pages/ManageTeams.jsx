@@ -117,14 +117,14 @@ function ManageTeams() {
   };
   return (
     <div className="container py-5">
-      <h2>Manage Event Teams</h2>
+      <h2 className="team-head ">Manage Event Teams</h2>
 
       <p>Add new event professionals to EventConnect.</p>
 
       {/* ADD / UPDATE TEAM FORM */}
 
-      <form onSubmit={handleSubmit} className="mt-4">
-        <div className="mb-3">
+      <form onSubmit={handleSubmit} className=" form mt-4" >
+        <div className=" mb-3">
           <label className="form-label">Team Name</label>
 
           <input
